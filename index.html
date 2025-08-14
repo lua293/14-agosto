@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Avaliação de Múltipla Escolha</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #a8c0ff, #c3aed6); /* azul claro + roxo claro */
+        color: #333;
+        margin: 0;
+        padding: 0;
+    }
+    header {
+        background-color: rgba(72, 61, 139, 0.7); /* roxo suave */
+        padding: 20px;
+        text-align: center;
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+        border-bottom: 3px solid #a8c0ff;
+    }
+    main {
+        max-width: 700px;
+        margin: auto;
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+    h1 {
+        text-align: center;
+        color: #4b0082;
+    }
+    .pergunta {
+        margin-bottom: 20px;
+        padding: 15px;
+        border-radius: 8px;
+        background-color: rgba(168, 192, 255, 0.3);
+    }
+    .alternativa {
+        margin: 5px 0;
+        display: flex;
+        align-items: center;
+    }
+    .alternativa input {
+        margin-right: 10px;
+    }
+    button {
+        background-color: #9370db;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background 0.3s;
+    }
+    button:hover {
+        background-color: #7a5fc0;
+    }
+    .resultado {
+        text-align: center;
+        margin-top: 20px;
+        font-weight: bold;
+        color: #4b0082;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    Nome: Carla Bianca Chagas Gomes — Nº 15
+</header>
+
+<main>
+    <h1>Avaliação de Múltipla Escolha</h1>
+    <div id="quiz"></div>
+    <div style="text-align:center; margin-top: 20px;">
+        <button onclick="enviarAvaliacao()">Enviar</button>
+    </div>
+    <div class="resultado" id="resultado"></div>
+</main>
+
+<script>
+// Lista de perguntas (objeto com texto e alternativas)
+let perguntas = [
+    {
+        enunciado: "1. Qual é a capital do Brasil?",
+        alternativas: [
+            { texto: "Rio de Janeiro", correta: false },
+            { texto: "Brasília", correta: true },
+            { texto: "São Paulo", correta: false }
+        ]
+    },
+    {
+        enunciado: "2. Qual é o planeta mais próximo do Sol?",
+        alternativas: [
+            { texto: "Mercúrio", correta: true },
+            { texto: "Vênus", correta: false },
+            { texto: "Marte", correta: false }
+        ]
+    },
+    {
+        enunciado: "3. Quem pintou a Mona Lisa?",
+        alternativas: [
+            { texto: "Michelangelo", correta: false },
+            { texto: "Leonardo da Vinci", correta: true },
+            { texto: "Van Gogh", correta: false }
+        ]
+    },
+    {
+        enunciado: "4. Qual é o maior oceano do planeta?",
+        alternativas: [
+            { texto: "Atlântico", correta: false },
+            { texto: "Pacífico", correta: true },
+            { texto: "Índico", correta: false }
+        ]
+    },
+    {
+        enunciado: "5. Em que ano o homem pisou na Lua pela primeira vez?",
+        alternativas: [
+            { texto: "1969", correta: true },
+            { texto: "1975", correta: false },
+            { texto: "1965", correta: false }
+        ]
+    }
+];
+
+// Função que mostra todas as perguntas
+function mostraPerguntas() {
+    let quiz = document.getElementById("quiz");
+    quiz.innerHTML = "";
+    perguntas.forEach((pergunta, index) => {
+        let divPergunta = document.createElement("div");
+        divPergunta.classList.add("pergunta");
+        divPergunta.innerHTML = `<strong>${pergunta.enunciado}</strong>`;
+        mostraAlternativas(divPergunta, pergunta.alternativas, index);
+        quiz.appendChild(divPergunta);
+    });
+}
+
+// Função que mostra alternativas como botões de rádio
+function mostraAlternativas(container, alternativas, indexPergunta) {
+    alternativas.forEach((alt, indexAlternativa) => {
+        let label = document.createElement("label");
+        label.classList.add("alternativa");
+        let input = document.createElement("input");
+        input.type = "radio";
+        input.name = "pergunta" + indexPergunta;
+        input.value = indexAlternativa;
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(alt.texto));
+        container.appendChild(label);
+    });
+}
+
+// Função que calcula e exibe o resultado
+function enviarAvaliacao() {
+    let pontos = 0;
+    perguntas.forEach((pergunta, indexPergunta) => {
+        let opcoes = document.getElementsByName("pergunta" + indexPergunta);
+        opcoes.forEach((opcao, indexAlternativa) => {
+            if (opcao.checked && pergunta.alternativas[indexAlternativa].correta) {
+                pontos++;
+            }
+        });
+    });
+    let resultado = document.getElementById("resultado");
+    resultado.innerHTML = `Você acertou ${pontos} de ${perguntas.length} perguntas! 🎯`;
+}
+
+// Ao carregar a página, mostrar as perguntas
+mostraPerguntas();
+</script>
+
+</body>
+</html>
